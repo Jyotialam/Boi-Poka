@@ -1,0 +1,69 @@
+import React from "react";
+import { Link } from "react-router";
+
+const NavBar = () => {
+  const links = (
+    <>
+      <Link to="/" className="m-2 hover:bg-gray-300 cursor-pointer">
+        Home
+      </Link>
+      <Link to="/about" className="m-2 hover:bg-gray-300 cursor-pointer">
+        About
+      </Link>
+      <Link to="/listed-books" className="m-2 hover:bg-gray-300 cursor-pointer">
+        Listed Books
+      </Link>
+      <Link
+        to="/pages-to-read"
+        className="m-2 hover:bg-gray-300 cursor-pointer"
+      >
+        Pages to Read
+      </Link>
+    </>
+  );
+  return (
+    <header className="w-full">
+      <div className="navbar flex justify-between container mx-auto">
+        <div className="navbar-start ">
+          <div className="dropdown">
+            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
+            </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content bg-white font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              {links}
+            </ul>
+          </div>
+          <a className=" text-[28px] font-bold">Book Vibe</a>
+        </div>
+        <div className="navbar-center hidden lg:flex  items-center text-center">
+          <ul className="menu menu-horizontal px-1 flex items-center gap-4 ">
+            {links}
+          </ul>
+        </div>
+        <div className="navbar-end flex gap-2 text-white">
+          <a className="btn bg-[#23BE0A] rounded-md text-white">Sign In</a>
+
+          <a className="btn bg-[#59C6D2] rounded-md text-white">Sign Up</a>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default NavBar;
